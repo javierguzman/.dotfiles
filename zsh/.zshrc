@@ -180,8 +180,10 @@ function start_ssh_agent() {
   chmod 600 "$SSH_ENV"
   source "$SSH_ENV" > /dev/null
 
-  echo "Adding YubiKey PIV key to ssh-agent..."
-  "$SSH_ADD_BIN" -s "$PKCS11_PROVIDER"
+  # PIV key no longer loaded into the agent: coreserver uses PKCS11Provider +
+  # IdentityFile *.pub in ~/.ssh/config directly (PIN asked per login).
+  # echo "Adding YubiKey PIV key to ssh-agent..."
+  # "$SSH_ADD_BIN" -s "$PKCS11_PROVIDER"
 
   echo "Adding YubiKey FIDO2 resident keys to ssh-agent..."
   "$SSH_ADD_BIN" -K
